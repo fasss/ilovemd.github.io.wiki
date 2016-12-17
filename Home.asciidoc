@@ -1,0 +1,65 @@
+
+== 备份和恢复
+
+
+恢复mongo实例
+----
+mongorestore  /udisk/mongobak/20161215 --drop
+----
+
+
+
+== mongo shell
+
+mongo客户端运行的模式
+
+ * Interactive and Scripted mongo
+
+
+
+[width="100%",options="header,footer"]
+|====================
+| Shell Helpers|  JavaScript Equivalents
+| show dbs, show databases|  db.adminCommand('listDatabases')
+| use <db>  | db = db.getSiblingDB('<db>')
+|  show collections|  db.getCollectionNames()
+|  show users| db.getUsers()
+|  it|  cursor = db.collection.find()
+if ( cursor.hasNext() ){
+   cursor.next();
+}
+|====================
+
+
+
+
+使用 --eval选项
+
+----
+mongo boqii_mobile_prod --eval "printjson(db.getCollectionNames())"
+----
+
+指定的db是: boqii_mobile_prod, 打印所有的集合
+
+使用迭代的方法,该方法是错误的
+
+----
+mongo boqii_mobile_prod --eval "
+var colls = db.getCollectionNames();
+while(colls.hasNext()){
+    printjson(colls.next())
+}
+"
+----
+
+
+打印目前的进程
+----
+mongo --eval "printjson(db.currentOp())"
+----
+
+
+相当于mysql的下面命令
+----
+mysql -e "show processlist"
+----
